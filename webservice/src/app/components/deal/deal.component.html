@@ -1,0 +1,36 @@
+<div class="items">
+  <h3 class="banner">Search for the best deals with search bar, rank by your preference</h3>
+
+  <div class="search-container">
+    <div class="search-bar">
+      <input type="text" placeholder="Search..." #v>
+      <select (change)="updatePref(v.value)" #v>
+        <option value="price">Price (ascending)</option>
+        <option value="extent">Promotion Extent (ascending in %)</option>
+<!--        <option value="brand">Relevance (brand)</option>-->
+        <option value="overall">Overall Capability</option>
+      </select>
+      <button class="search-button" (click)="sort(v.value)">Search</button>
+      <button class="reset-button" (click)="resetPref()">Reset</button>
+    </div>
+  </div>
+
+  <ng-container *ngFor="let v of deals">
+    <ng-container *ngIf="this.keyword === '' || filterPredicate(keyword, v.name)">
+      <div class="promotion-item">
+        <div class="promotion-item-details">
+          <h1>{{v.name}}</h1>
+          <h3 class="information">Category: {{v.category}}</h3>
+          <h3 class="information">{{v.original}} -> {{v.current}}, {{v.extent}}% off</h3>
+          <div class="promotion-item-control">
+            <button class="promotion-item-purchase" (click)="openLink(v.link)">
+              <span class="promotion-item-price">${{v.current}}</span>
+              <span class="shopping-cart-icon"><i class="fa fa-shopping-cart" aria-hidden="true"></i></span>
+              <span class="buy">Get now</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </ng-container>
+</div>
